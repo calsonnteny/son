@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- ========== HERO ========== -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge fade-up">
+      <span class="dot"></span>
+      <span>Tersedia untuk proyek baru</span>
+    </div>
+    <h1 class="hero-name fade-up delay-1">
+      {{ profile.name }}
+    </h1>
+    <p class="hero-title fade-up delay-2">{{ profile.title }}</p>
+    <p class="hero-tagline fade-up delay-3">{{ profile.tagline }}</p>
+
+    <div class="hero-actions fade-up delay-4">
+      <a href="#about" class="btn btn-primary">Kenali Aku</a>
+      <a href="#contact" class="btn btn-ghost">Hubungi Aku</a>
+    </div>
+
+    <div class="hero-social fade-up delay-5">
+      {% if profile.social.github %}
+        <a href="{{ profile.social.github }}" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+      {% endif %}
+      {% if profile.social.linkedin %}
+        <a href="{{ profile.social.linkedin }}" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      {% endif %}
+      {% if profile.social.instagram %}
+        <a href="{{ profile.social.instagram }}" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+      {% endif %}
+      {% if profile.social.twitter %}
+        <a href="{{ profile.social.twitter }}" target="_blank" title="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="hero-avatar fade-up delay-3">
+    <div class="avatar-ring">
+      <img
+        src="{{ url_for('static', filename='images/' + profile.avatar) }}"
+        alt="{{ profile.name }}"
+        onerror="this.src='https://ui-avatars.com/api/?name={{ profile.name | urlencode }}&background=c9a96e&color=0a0a0a&size=300&font-size=0.4'"
+      />
+    </div>
+    <div class="avatar-loc">
+      <i class="fas fa-location-dot"></i>
+      {{ profile.location }}
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== ABOUT ========== -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-label">01 / Tentang</div>
+    <h2 class="section-title">Siapa Aku?</h2>
+    <div class="about-body">
+      <p class="about-text">{{ profile.about }}</p>
+      <div class="about-stats">
+        <div class="stat">
+          <span class="stat-num" data-target="{{ profile.experiences | length }}">0</span>
+          <span class="stat-label">Pengalaman Kerja</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" data-target="{{ profile.skills | length }}">0</span>
+          <span class="stat-label">Teknologi Dikuasai</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" data-target="100">0</span>
+          <span class="stat-label">% Komitmen</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== SKILLS ========== -->
+<section class="section section-dark" id="skills">
+  <div class="container">
+    <div class="section-label">02 / Keahlian</div>
+    <h2 class="section-title">Tech Stack</h2>
+    <div class="skills-grid">
+      {% for category, items in skill_categories.items() %}
+      <div class="skill-category reveal">
+        <h3 class="skill-cat-title">{{ category }}</h3>
+        {% for skill in items %}
+        <div class="skill-item">
+          <div class="skill-header">
+            <span class="skill-name">{{ skill.name }}</span>
+            <span class="skill-pct">{{ skill.level }}%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-fill" data-level="{{ skill.level }}"></div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== EXPERIENCE ========== -->
+<section class="section" id="experience">
+  <div class="container">
+    <div class="section-label">03 / Pengalaman</div>
+    <h2 class="section-title">Perjalanan Karier</h2>
+    <div class="timeline">
+      {% for exp in profile.experiences %}
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div>
+              <h3 class="timeline-role">{{ exp.role }}</h3>
+              <p class="timeline-company">{{ exp.company }}</p>
+            </div>
+            <span class="timeline-period">{{ exp.period }}</span>
+          </div>
+          <p class="timeline-desc">{{ exp.desc }}</p>
+        </div>
+      </div>
+      {% endfor %}
+
+      <!-- Pendidikan -->
+      {% for edu in profile.education %}
+      <div class="timeline-item reveal">
+        <div class="timeline-dot edu"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div>
+              <h3 class="timeline-role">{{ edu.degree }}</h3>
+              <p class="timeline-company">{{ edu.school }}</p>
+            </div>
+            <span class="timeline-period">{{ edu.period }}</span>
+          </div>
+          <p class="timeline-desc">{{ edu.desc }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== CONTACT ========== -->
+<section class="section section-dark" id="contact">
+  <div class="container">
+    <div class="section-label">04 / Kontak</div>
+    <h2 class="section-title">Mari Terhubung</h2>
+    <p class="contact-sub">Punya project menarik atau sekadar ingin ngobrol? Jangan ragu untuk menghubungiku!</p>
+
+    <div class="contact-grid">
+      <!-- Email Card -->
+      <a href="mailto:{{ profile.email }}" class="contact-card reveal">
+        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+        <div>
+          <p class="contact-card-label">Email</p>
+          <p class="contact-card-val">{{ profile.email }}</p>
+        </div>
+      </a>
+
+      <!-- Lokasi -->
+      <div class="contact-card reveal delay-1">
+        <div class="contact-icon"><i class="fas fa-location-dot"></i></div>
+        <div>
+          <p class="contact-card-label">Lokasi</p>
+          <p class="contact-card-val">{{ profile.location }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Social Links -->
+    <div class="contact-social reveal">
+      {% if profile.social.github %}
+        <a href="{{ profile.social.github }}" target="_blank" class="social-pill">
+          <i class="fab fa-github"></i> GitHub
+        </a>
+      {% endif %}
+      {% if profile.social.linkedin %}
+        <a href="{{ profile.social.linkedin }}" target="_blank" class="social-pill">
+          <i class="fab fa-linkedin-in"></i> LinkedIn
+        </a>
+      {% endif %}
+      {% if profile.social.instagram %}
+        <a href="{{ profile.social.instagram }}" target="_blank" class="social-pill">
+          <i class="fab fa-instagram"></i> Instagram
+        </a>
+      {% endif %}
+      {% if profile.social.twitter %}
+        <a href="{{ profile.social.twitter }}" target="_blank" class="social-pill">
+          <i class="fab fa-x-twitter"></i> Twitter
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}
